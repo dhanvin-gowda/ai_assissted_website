@@ -1,0 +1,21 @@
+# Frontend
+react==19.2.6
+react-dom==19.2.6
+react-router-dom==7.18.0
+
+# Backend
+express==5.2.1
+mongoose==9.7.0
+mongodb==7.3.0
+bcrypt==6.0.0
+jsonwebtoken==9.0.3
+multer==2.2.0
+cors==2.8.6
+dotenv==17.4.2
+
+# Build & Dev Tools
+vite==8.0.12
+@vitejs/plugin-react==6.0.2
+eslint==10.3.0
+nodemon==3.1.14
+concurrently==10.0.3
