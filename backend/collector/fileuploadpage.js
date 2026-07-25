@@ -12,7 +12,7 @@ const fileuploadpage = async (req, res) => {
                method: "post",
                headers: {
                   "content-type": "application/json",
-                  "x-goog-api-key": `${process.env.GOOGLE_GEMINI_API}`,
+                  "x-goog-api-key": `${process.env.GOOGLE_API_KEY}`,
                },
                body: JSON.stringify({
                   contents: [

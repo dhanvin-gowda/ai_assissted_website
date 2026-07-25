@@ -1,10 +1,10 @@
 import brain from "/brain.svg"
-import Dashboard_content from "./dashboard"
 import { useState } from "react";
 import Ai_page from "./ai";
 import Uploads from "./uploads";
+import Progress from "./progress";
 function Dashboard() {
-    const [render, isrender] = useState("dashboard");
+    const [render, isrender] = useState("ai_chat");
 
 
     return (<>
@@ -87,46 +87,18 @@ function Dashboard() {
                 justify-content: center;
             }
 
-            .profile-avatar {
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                background-color: #eff6ff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                color: #2563eb;
-                font-size: 0.95rem;
-                border: 2px solid #2563eb;
-                cursor: pointer;
-                font-family: sans-serif;
-                transition: all 0.2s ease;
-            }
+            
 
            
         `}</style>
 
         <header className="dashboard-header">
-            <div className="dashboard-brand" onClick={() => isrender("dashboard")}>
+            <div className="dashboard-brand" onClick={() => isrender("ai_chat")}>
                 <img src={brain} className="dashboard-brand-img" alt="AI Logo" />
                 <span className="dashboard-brand-text">
                     AI <span className="dashboard-brand-accent">STUDYHUB</span>
                 </span>
             </div>
-
-            <button
-                className={`dashboard-nav-btn ${render === "dashboard" ? "active" : ""}`}
-                onClick={() => isrender("dashboard")}
-            >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="14" width="7" height="7"></rect>
-                    <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                Dashboard
-            </button>
 
             <button
                 className={`dashboard-nav-btn ${render === "ai_chat" ? "active" : ""}`}
@@ -150,16 +122,26 @@ function Dashboard() {
                 Uploads
             </button>
 
+            <button
+                className={`dashboard-nav-btn ${render === "progress" ? "active" : ""}`}
+                onClick={() => isrender("progress")}
+            >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Progress
+            </button>
+
             <div className="dashboard-user-profile">
-                <div className="profile-avatar">
-                    U
-                </div>
+                
             </div>
         </header>
 
-        {render === "dashboard" && <Dashboard_content />}
         {render === "ai_chat" && <Ai_page />}
         {render === "uploads" && <Uploads />}
+        {render === "progress" && <Progress />}
     </>)
 
 }

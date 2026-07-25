@@ -16,13 +16,21 @@ const user = new mongoose.Schema({
         type: String,
         required: true,
     },
-    
-    question:{
-        type:String,
+    question: {
+        type: String,
     },
-    answer:{
-        type:String,
-    }
+    answer: {
+        type: String,
+    },
+    topicScores: [{
+        topic: { type: String, required: true },
+        score: { type: Number, default: 0 },
+        attempts: { type: Number, default: 0 },
+        correct: { type: Number, default: 0 },
+        lastPracticed: { type: Date, default: Date.now },
+    }],
+    totalChatSessions: { type: Number, default: 0 },
+    achievements: [{ type: String }],
 })
 
 const data = mongoose.model("logindetails", user);
