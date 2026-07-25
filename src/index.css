@@ -236,57 +236,6 @@
   cursor: pointer;
 }
 
-.dashboard1 {
-  height: 100px;
-  width: 100%;
-  border-style: solid;
-  display: flex;
-  align-items: center;
-}
-
-.dashboard_in_1 {
-  font-weight: 500;
-  color: #443f49;
-  font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  margin-left: 10em;
-  cursor: pointer
-}
-
-.dashboard_in_2 {
-  font-weight: 500;
-  color: #443f49;
-  font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  margin-left: 15em;
-  cursor: pointer
-}
-
-.dashboard_in_3 {
-  font-weight: 500;
-  color: #443f49;
-  font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  margin-left: 15em;
-  cursor: pointer
-}
-
-.dashboard_in_4 {
-  font-weight: 500;
-  color: #443f49;
-  font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 20px;
-  margin-left: 15em;
-  cursor: pointer
-}
-
-.dashboard_in_1:hover,
-.dashboard_in_2:hover,
-.dashboard_in_3:hover,
-.dashboard_in_4:hover {
-  color: blue;
-}
-
 /* ==========================================================================
    AI Chat Assistant Styles (Copied from ai.css)
    ========================================================================== */

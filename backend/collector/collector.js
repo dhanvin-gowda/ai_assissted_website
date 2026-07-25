@@ -6,6 +6,7 @@ import { signuppage } from "./signuppage.js";
 import { loginpage } from "./loginpage.js";
 import { fileuploadpage } from "./fileuploadpage.js";
 import { aipage } from "./aipage.js";
+import { progresspage } from "./progresspage.js";
 
 dotenv.config();
 
@@ -34,6 +35,15 @@ const dashboard = async (req, res) => {
    if (req.body.type === "ai_chat") {
       return aipage(req, res);
    }
+
+   if (req.body.type === "start_session" || req.body.type === "submit_answer" || req.body.type === "get_stats") {
+      return progresspage(req, res);
+   }
 }
 
-export { maindashboard, signuppage, loginpage, dashboard, uploadMiddleware }
+const getStats = async (req, res) => {
+   req.body = { ...req.body, type: "get_stats" };
+   return progresspage(req, res);
+}
+
+export { maindashboard, signuppage, loginpage, dashboard, uploadMiddleware, getStats }

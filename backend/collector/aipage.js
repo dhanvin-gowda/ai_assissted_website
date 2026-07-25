@@ -1,9 +1,6 @@
 import { data } from "../database/database.js";
 import jwt from "jsonwebtoken";
-import { QdrantClient } from "@qdrant/js-client-rest";
-import { randomUUID } from "crypto";
 
-const client = new QdrantClient({ host: "localhost", port: 6333 });
 
 const MODEL_MAP = {
    code: "cohere/north-mini-code:free",
@@ -37,7 +34,8 @@ const MODEL_MAP = {
    chat: "google/gemma-4-31b-it:free",
 };
 
-const FALLBACK_MODELS = [
+const 
+FALLBACK_MODELS = [
    "cohere/north-mini-code:free",
    "nvidia/nemotron-3-ultra-550b-a55b:free",
    "google/gemma-4-31b-it:free",
@@ -58,7 +56,7 @@ async function classifyQuery(message) {
       method: "post",
       headers: {
          "content-type": "application/json",
-         Authorization: `Bearer ${process.env.GROQ_API}`,
+         Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
          model: "llama-3.3-70b-versatile",
@@ -121,7 +119,7 @@ const aipage = async (req, res) => {
    if (req.body.type !== "ai_chat") {
       return res.status(400).json({ message: "Invalid request type" });
    }
-
+  
    const { message } = req.body;
    if (!message || typeof message !== "string" || message.trim().length === 0) {
       return res.status(400).json({ message: "Message is required" });
@@ -165,64 +163,11 @@ const aipage = async (req, res) => {
 
       await data.findOneAndUpdate({ email: decoded.email }, { question: message });
 
-      // 3. Generate embedding
-      let embeddingValues;
-      try {
-         const embedding_req = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent",
-            {
-               method: "post",
-               headers: {
-                  "Content-Type": "application/json",
-                  "x-goog-api-key": process.env.GOOGLE_GEMINI_API,
-               },
-               body: JSON.stringify({
-                  model: "models/gemini-embedding-2",
-                  content: {
-                     parts: [{ text: message }],
-                  },
-               }),
-            }
-         );
-
-         if (!embedding_req.ok) {
-            throw new Error(`Embedding API failed: ${embedding_req.status}`);
-         }
-
-         const embedding_resp = await embedding_req.json();
-         const embeddingValues = embedding_resp.embedding?.values;
-         if (!embeddingValues || embeddingValues.length === 0) {
-            throw new Error("Empty embedding response");
-         }
-      } catch (err) {
-         console.log("Embedding error (non-fatal):", err.message);
-      }
-
-      // 4. Store in Qdrant
-      if (embeddingValues) {
-         try {
-            
-            const vector = embeddingValues.slice(0, 4);
-            await client.upsert("chat", {
-               wait: true,
-               points: [
-                  {
-                     id: randomUUID(),
-                     vector,
-                     payload: { text: message },
-                  },
-               ],
-            });
-         } catch (err) {
-            console.log("Qdrant error (non-fatal):", err.message);
-         }
-      }
-
-      // 5. Classify query and select model
+      // 3. Classify query and select model
       let model_name = "google/gemma-4-31b-it:free";
       try {
          const category = await classifyQuery(message);
-         console.log("Classified as:", category);
+         
          if (MODEL_MAP[category]) {
             model_name = MODEL_MAP[category];
          }
